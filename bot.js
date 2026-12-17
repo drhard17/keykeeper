@@ -101,16 +101,19 @@ const sendAnimalPic = (animal) => async(ctx) => {
 
 const sendAIpoem = async(ctx) => {
     const openai = new OpenAI()
-    const name = ctx.message.from.first_name
+    const sender = ctx.message.from.first_name
+    const rnd = Math.random()
+    console.log(rnd)
+    const name = rnd > 0.3 ? sender : 'Кодрян'
     const messages = [
         { 
             role: 'user', 
-            content: `${name} - инженер в самолетостроении. Напиши стихотворение с поздравлениями, что он (или она, если имя женское) пришел на работу, пожелай успехов и продуктивной работы. Стихотворение должно быть с четкими рифмами и одинаковым размером строк. Используй только русские имена.` 
+            content: `${name} - инженер в авиации. Напиши смешное небанальное японское хоку о нём (или ней, если имя женское). Используй только русские имена.` 
         }
     ]
     try {
         const completion = await openai.chat.completions.create({
-            model: "gpt-5",
+            model: "gpt-6.2-sol",
             messages
         })
         ctx.reply(completion.choices[0].message.content)
@@ -120,7 +123,7 @@ const sendAIpoem = async(ctx) => {
 }
 
 const actions = new Array(9).fill(() => {})
-actions[0] = sendQuotation
+actions[0] = sendAnekdot
 actions[1] = sendAnekdot
 actions[2] = sendAnimalPic('cat')
 actions[3] = sendAnimalPic('cat')
